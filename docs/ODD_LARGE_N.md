@@ -128,8 +128,12 @@ given ball" is increasing.
 
 Take u_j = (jℓ, 0), j = 0…m−1, and u_m = u₀, the last gap ℓ′ = n − (m−1)ℓ in
 [ℓ, 2ℓ). Let F_j = {u_j ↔ u_{j+1} in A∖A′ within the ball of radius r about u_j},
-with r ≥ 2ℓ fixed and r < n/2. On ∩F_j there is a closed walk in A∖A′ whose lift
-goes from 0 to (n, 0). Its length is ≡ n, so it is odd, and G[W] has an odd cycle. By FKG,
+with r ≥ 2ℓ fixed and n > 2r + 1. The radius-r ball in ℤ² projects isomorphically
+onto the induced ball in G. Two points in the ball have distance at most 2r, while
+an extra edge modulo n would require distance at least n − 1. Thus the paths lift
+with displacements (ℓ, 0) and, for the last gap, (ℓ′, 0). On ∩F_j their concatenation
+is a closed walk in A∖A′ whose lift goes from 0 to (n, 0). Its length has the parity
+of n, so it is odd, and G[W] has an odd cycle. By FKG,
 Q ≥ ∏ P(F_j).
 
 As n → ∞ with r fixed, a ball in G lifts to two far-apart balls in B, so

@@ -561,10 +561,15 @@ is increasing, and hence so is the event that two vertices are connected
 in $A\setminus A'$ inside a given set.
 
 Let $u_j=(j\ell,0)$ for $0\le j<m$ and $u_m=u_0$, where the last gap
-$\ell'=n-(m-1)\ell$ lies in $[\ell,2\ell)$. Fix $r\ge2\ell$, let $n>2r$, and let $F_j$ be the event
-that $u_j$ and $u_{j+1}$ are connected in $A\setminus A'$ within distance $r$ of
-$u_j$. On $\bigcap_jF_j$ there is a closed walk in $A\setminus A'$ that lifts to
-a walk from $0$ to $(n,0)$ in $\mathbb Z^2$. Its length has the parity of $n$, so it is odd
+$\ell'=n-(m-1)\ell$ lies in $[\ell,2\ell)$. Fix $r\ge2\ell$ and take $n>2r+1$.
+Let $F_j$ be the event that $u_j$ and $u_{j+1}$ are connected in $A\setminus A'$
+within distance $r$ of $u_j$. The radius-$r$ ball in $\mathbb Z^2$ projects
+isomorphically onto the induced ball in $G$. Indeed, two points in the ball
+have distance at most $2r$, whereas an extra edge modulo $n$ would require
+distance at least $n-1$. Thus each connecting path lifts with displacement
+$(\ell,0)$, or $(\ell',0)$ for the last gap. On $\bigcap_jF_j$ their concatenation
+is a closed walk in $A\setminus A'$ that lifts from $0$ to $(n,0)$ in
+$\mathbb Z^2$. Its length has the parity of $n$, so it is odd
 and $G[A\triangle A']$ contains an odd cycle. By FKG, $Q_n\ge\prod_j\Pr(F_j)$.
 
 Let $n\to\infty$ with $r$ fixed. The $r$-ball about $u_j$ in $G$ has two lifts to
