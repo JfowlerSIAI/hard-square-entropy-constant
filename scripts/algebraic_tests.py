@@ -12,6 +12,8 @@
    of absolute value < H_D. The bound is H >= lambda_1 / sqrt(D+1+E^2), with
    lambda_1 >= min_i |b_i*| (Gram-Schmidt of the reduced basis; valid for any
    basis) and E the accumulated rounding/precision error of the last column.
+   H is an integer, so H_D is that bound rounded up to an integer, computed
+   exactly. Its printed logarithm is rounded down, so "H >= 10^x" is valid.
 
 Assumes kappa (KAPPA.txt) is correct to DELTA (default 1e-172, three digits
 below the 175 decimals claimed). Usage:
@@ -40,6 +42,24 @@ def nu(p, x):
         x //= p
         v += 1
     return v
+
+
+def ceil_sqrt(q):
+    """Smallest integer h with h^2 >= q, for a Fraction q > 0."""
+    return 1 + math.isqrt((q.numerator - 1) // q.denominator)
+
+
+def floor_log10(h, places=2):
+    """log10(h) rounded down to `places` decimals, exactly: returns k / 10^places
+    as a string, with k the largest integer such that 10^k <= h^(10^places)."""
+    q = 10 ** places
+    hq = h ** q
+    k = int(q * math.log10(h))
+    while 10 ** k > hq:
+        k -= 1
+    while 10 ** (k + 1) <= hq:
+        k += 1
+    return f"{k // q}.{k % q:0{places}d}"
 
 
 def main():
@@ -105,7 +125,8 @@ def main():
         print(f"Prop 3.25 (d=2): a_2(5) mod 25 = {counts[5] % 25} (predicted {(1 + 5 * (2 + 4)) % 25})")
 
     print("\n== 4. LLL exclusion of low-degree algebraic kappa ==")
-    print(" D   min|b_i*|-bound on naive height H   log10 H   D*log10 H   shortest vector's max|coef|")
+    print("H_D is exact; 10^x <= H_D with x rounded down. Other logarithms are rounded to nearest.")
+    print(" D   naive height H >= H_D >= 10^x   D*log10 H_D   first vector's max|coef|   E_2 cap   H_D")
     for D in range(1, dmax + 1):
         # scale so that C * D * kmax^D * delta ~ 1
         C = int(Fraction(1) / (delta * D * kmax ** D))
@@ -134,15 +155,16 @@ def main():
         gs2 = [Fraction(dets[k + 1], dets[k]) for k in range(D + 1)]
         lam1_sq = min(gs2)
         Hsq = lam1_sq / (D + 1 + e_tot ** 2)
-        log10H = 0.5 * (math.log10(Hsq.numerator) - math.log10(Hsq.denominator))
+        H = ceil_sqrt(Hsq)
         b1 = [int(x) for x in Bl[0][: D + 1]]
         # If E_2 is nonempty, kappa is a root of x^(n^2) - a_2(n): all conjugates
         # have modulus kappa, so the minimal polynomial (monic, degree D) has
         # |coef_j| <= binom(D, j) kappa^j. Compare with the LLL lower bound.
-        cap = max(math.comb(D, j) * float(kmax) ** j for j in range(D + 1))
-        flag = "  E_2 nonempty impossible" if math.log10(cap) < log10H else ""
-        print(f"{D:2d}   H >= 10^{log10H:7.2f}   {log10H:7.2f}   {D * log10H:7.1f}   "
-              f"10^{math.log10(max(abs(c) for c in b1)):.1f}   cap 10^{math.log10(cap):.1f}{flag}")
+        cap = max(math.comb(D, j) * kmax ** j for j in range(D + 1))
+        flag = "  E_2 nonempty impossible" if cap < H else ""
+        print(f"{D:2d}   H >= 10^{floor_log10(H):>5}   {D * math.log10(H):7.1f}   "
+              f"10^{math.log10(max(abs(c) for c in b1)):.1f}   cap 10^{math.log10(cap):.1f}   "
+              f"H_D = {H}{flag}")
 
 
 if __name__ == "__main__":

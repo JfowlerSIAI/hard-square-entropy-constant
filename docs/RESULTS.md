@@ -401,7 +401,7 @@ for 13–14 limbs.
 
 * **Integer-relation search: done**, see [ALGEBRAICITY.md](ALGEBRAICITY.md). FLINT LLL on the
   175 digits rules out κ algebraic of degree D with naive height < H_D, for
-  example H_2 = 10^56.8, H_10 = 10^14.6, H_40 = 10^2.5. Combined with Svoray
+  example H_2 > 10^56.7, H_10 > 10^14.6, H_40 > 10^2.5. Combined with Svoray
   (arXiv:2608.28332) and exact torus counts: his exceptional set E_2 has no even
   elements (proof) and no element ≤ 30. If it is non-empty, deg κ ≥ 949.
   Combinations with π, log 2, Γ(1/4), … were not tried.

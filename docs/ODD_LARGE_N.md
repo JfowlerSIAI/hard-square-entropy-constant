@@ -168,7 +168,7 @@ theorem. ∎
 | constant | value | script | output |
 |---|---|---|---|
 | θ = e^{−2T}, contraction (a), (b) | 0.454754 | `scripts/odd_large_n_tilt.py 0.394 0.75 0.57` | `runs/odd_large_n_tilt.txt` |
-| R_f (14-site cosine window) | ≥ 0.463942 | `scripts/odd_large_n_cov.py 14 17 14` | `runs/odd_large_n_cov.txt` |
+| R_f (14-site cosine window) | ≥ 0.463941 | `scripts/odd_large_n_cov.py 14 17 14` | `runs/odd_large_n_cov.txt` |
 
 * **θ:** branch and bound over [0, ½]³. On a cell, p_u is bounded at the lower
   corner and p_i^{1−β} at the upper corner. Safety margin 10⁻⁹.

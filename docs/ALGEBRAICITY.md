@@ -25,8 +25,8 @@ establish:
    (−1)^n, so E_2 ∩ [1, 32] = ∅. This uses only the exact integers a_2(n) (OEIS
    A027683; we recomputed n ≤ 19) and the 18 rigorously known decimals of κ.
 3. **Numerical:** κ is not a root of any integer polynomial of degree D with
-   coefficients below H_D. The bound ranges from H_2 = 10^56.8 to
-   H_10 = 10^14.6 and H_40 = 10^2.5 (table below). Svoray proves only that κ
+   coefficients below H_D. The bound ranges from H_2 > 10^56.7 to
+   H_10 > 10^14.6 and H_40 > 10^2.5 (table below). Svoray proves only that κ
    is not a quadratic unit; this table excludes all quadratic irrationals of
    height < 10^56.
 4. **Combined with Svoray §5:** if E_2 ≠ ∅, then deg κ ≥ 949 (numerical), and
@@ -239,20 +239,23 @@ The lattice has rows (e_i, round(C κ̃^i)) for i = 0…D. Here κ̃ is our
 FLINT LLL. Any integer polynomial P with P(κ) = 0 and coefficients ≤ H gives a
 lattice vector of length ≤ H·√(D + 1 + E²), where E bounds the rounding and
 precision error. Every nonzero lattice vector has length
-≥ min_i |b_i*| (exact Gram–Schmidt). Hence H ≥ H_D:
+≥ min_i |b_i*| (exact Gram–Schmidt). Hence H ≥ H_D, where H_D is the integer
+⌈min_i |b_i*| / √(D + 1 + E²)⌉. The script computes it exactly. The table gives
+log₁₀ H_D rounded down, so each entry is a valid lower bound; the integers are in
+[`runs/algebraic_tests.txt`](../runs/algebraic_tests.txt).
 
 ```
  D   H_D        D   H_D        D   H_D        D   H_D
- 1   10^85.2   11   10^13.3   21   10^6.48   31   10^3.85
- 2   10^56.8   12   10^12.1   22   10^6.13   32   10^3.62
- 3   10^42.2   13   10^11.1   23   10^5.80   33   10^3.49
- 4   10^33.3   14   10^10.3   24   10^5.52   34   10^3.31
- 5   10^27.7   15   10^9.59   25   10^5.21   35   10^3.18
- 6   10^23.5   16   10^8.93   26   10^4.95   36   10^3.00
- 7   10^20.6   17   10^8.34   27   10^4.66   37   10^2.92
- 8   10^18.1   18   10^7.81   28   10^4.47   38   10^2.77
- 9   10^16.2   19   10^7.33   29   10^4.20   39   10^2.60
-10   10^14.6   20   10^6.87   30   10^4.03   40   10^2.54
+ 1   10^85.21   11   10^13.29   21   10^6.48    31   10^3.85
+ 2   10^56.78   12   10^12.14   22   10^6.12    32   10^3.62
+ 3   10^42.16   13   10^11.11   23   10^5.80    33   10^3.48
+ 4   10^33.25   14   10^10.31   24   10^5.51    34   10^3.30
+ 5   10^27.73   15   10^9.59    25   10^5.20    35   10^3.18
+ 6   10^23.50   16   10^8.92    26   10^4.94    36   10^3.00
+ 7   10^20.61   17   10^8.34    27   10^4.66    37   10^2.91
+ 8   10^18.13   18   10^7.80    28   10^4.47    38   10^2.76
+ 9   10^16.18   19   10^7.32    29   10^4.19    39   10^2.60
+10   10^14.64   20   10^6.87    30   10^4.03    40   10^2.54
 ```
 
 D·log₁₀ H_D peaks at about 146 near D = 10. The exclusion is roughly

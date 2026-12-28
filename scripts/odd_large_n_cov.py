@@ -7,11 +7,14 @@ Plane expectations are enclosed by the two extremal boundary conditions on a
 finite box (FKG in the sublattice-flipped order). Every float operation up to the
 final subtractions is an addition/multiplication/division of nonnegative numbers,
 so the relative rounding error is at most (number of operations)*2^-53 < 1e-9;
-EPS = 1e-9 absolute is added to every enclosure to cover it.
+EPS = 1e-9 absolute is added to every enclosure to cover it. Printed bounds are
+rounded outwards.
 
 Usage: python scripts/odd_large_n_cov.py HALF_HEIGHT COLUMNS_EACH_SIDE WINDOW
 """
+import math
 import sys
+
 import numpy as np
 
 a, b, W = (int(v) for v in sys.argv[1:4])
@@ -20,6 +23,16 @@ EPS = 1e-9
 F = [1, 2]
 while len(F) < H + 2:
     F.append(F[-1] + F[-2])          # F[m] = number of independent sets of the path P_m
+
+
+def down(x, k):
+    """x rounded down to k decimals."""
+    return f"{math.floor(x * 10 ** k) / 10 ** k:.{k}f}"
+
+
+def up(x, k):
+    """x rounded up to k decimals."""
+    return f"{math.ceil(x * 10 ** k) / 10 ** k:.{k}f}"
 
 
 def enum(m):                          # site 0 most significant; bit i of the mask = site i
@@ -97,7 +110,7 @@ def main():
     X = [run(0), run(1)]
     m0 = [x[0][a] for x in X]
     rl, rh = min(m0) - EPS, max(m0) + EPS
-    print(f"box {H} x {2 * b + 2}; density in [{rl:.9f}, {rh:.9f}]")
+    print(f"box {H} x {2 * b + 2}; density in [{down(rl, 9)}, {up(rh, 9)}]")
 
     def chat(col, y):
         i = a - y // 2
@@ -112,7 +125,8 @@ def main():
 
     C0, C1 = [chat(0, y) for y in range(W)], [chat(1, y) for y in range(W)]
     for y in range(min(W, 6)):
-        print(f"  y={y}: chat(0,y) in [{C0[y][0]:.7f}, {C0[y][1]:.7f}]  chat(1,y) in [{C1[y][0]:.7f}, {C1[y][1]:.7f}]")
+        print(f"  y={y}: chat(0,y) in [{down(C0[y][0], 7)}, {up(C0[y][1], 7)}]"
+              f"  chat(1,y) in [{down(C1[y][0], 7)}, {up(C1[y][1], 7)}]")
     A0 = np.array([[C0[abs(p - q)][1] for q in range(W)] for p in range(W)])
     A1 = np.array([[max(C1[abs(p - q)][0], 0) for q in range(W)] for p in range(W)])
     best = 0
@@ -120,7 +134,7 @@ def main():
         v = np.cos(al * np.pi * (np.arange(W) - (W - 1) / 2) / (W + 1))
         if v.min() >= 0:
             best = max(best, (v @ A1 @ v) / (v @ A0 @ v))
-    print(f"window {W}: R >= {best - 1e-9:.6f}")
+    print(f"window {W}: R >= {down(best - 1e-9, 6)}")
 
 
 main()
