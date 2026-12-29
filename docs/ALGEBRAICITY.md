@@ -157,8 +157,10 @@ the rigorous bounds on κ: a_2(n) − κ^{n²} has sign (−1)^n for 2 ≤ n ≤
 n = 20…32, but those values pass all the congruences below.
 
 Computed as tr T_n^n, where T_n is the transfer matrix on Ind(C_n), of size
-equal to the Lucas number L_n. The arithmetic is modulo 11–13 primes of
-about 20 bits each, with float64 BLAS, recombined by CRT. n = 19 takes 3 min.
+equal to the Lucas number L_n. For n ≤ 8 the script multiplies the matrices in
+exact integers. For n = 9…19 the arithmetic is modulo 7 to 17 primes (more for
+larger n) of 20 to 24 bits each, with float64 BLAS, recombined by CRT.
+n = 19 takes 3 min.
 Brute force over all 2^{n²} subsets agrees for n = 2…5. Svoray's congruences
 hold:
 
