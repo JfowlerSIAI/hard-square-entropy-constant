@@ -5,7 +5,8 @@ the n-cycle (rows I, J compatible iff I & J == 0). Conventions follow Svoray
 (arXiv:2608.28332): a_2(1) = 2 (edgeless single vertex), and for n = 2 the
 torus is the 4-cycle (single edges, not doubled).
 
-The trace is computed modulo several ~20-bit primes with float64 BLAS
+For n <= 8 the trace is computed in exact integers. For larger n it is
+computed modulo several primes (20 to 24 bits for n = 9..19) with float64 BLAS
 matmuls (exact while L * p^2 < 2^53) and recombined by CRT.
 
 Usage: python -I scripts/torus_counts.py NMAX [out.csv]
